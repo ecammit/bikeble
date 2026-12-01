@@ -60,7 +60,7 @@ public object RouteCodec {
         val points = route.points
         require(points.size <= MAX_POINTS) { "too many route points: ${points.size} (limit $MAX_POINTS)" }
         val segmentCount = (points.size - 1 + SEGMENT_POINTS - 2) / (SEGMENT_POINTS - 1)
-        val image = java.io.ByteArrayOutputStream()
+        var segments = ByteArray(0) // plain Kotlin: this is common code, which also compiles for iOS
         var written = 0
         var start = 0
         repeat(segmentCount) {
@@ -75,11 +75,10 @@ public object RouteCodec {
                 coordinate(points[i].longitudeMicro).copyInto(segment, o + 5)
                 o += POINT_SIZE
             }
-            image.write(segment)
+            segments += segment
             written += count
             start = end - 1
         }
-        val segments = image.toByteArray()
         val header = ByteArray(HEADER_SIZE)
         putLe32(header, 0, Ota.checksum(segments))
         putLe32(header, 4, segments.size.toLong())
