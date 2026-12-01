@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 0.1.0 - 2026-12-01
 
 First extraction from the SmartBikeTool Android app.
 
@@ -22,8 +22,6 @@ fragment CRC and the fragment types; see `docs/protocol/10-open-questions.md`.
 
 Bugs fixed relative to the app's original BLE code are listed in `docs/protocol/08-activity-sync.md`
 and `docs/protocol/09-alerts.md` ("Differences from the original app").
-
-## Unreleased
 
 Aligned with the official SpeedX app (v3.0.0, decompiled):
 
