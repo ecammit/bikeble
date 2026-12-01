@@ -1,0 +1,26 @@
+# Gradle / Kotlin
+.gradle/
+build/
+.kotlin/
+*.iml
+local.properties
+captures/
+.externalNativeBuild/
+
+# IDE
+.idea/
+*.xcuserstate
+xcuserdata/
+
+# macOS
+.DS_Store
+
+# Swift
+.build/
+swift/.build/
+swift/BikeBleCore.xcframework/
+
+# Secrets / signing, never commit
+*.jks
+*.keystore
+keystore

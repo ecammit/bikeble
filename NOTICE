@@ -1,0 +1,9 @@
+bikeble
+Copyright 2026 the bikeble authors
+
+This product includes software developed by the bikeble authors.
+
+The BLE protocol implemented here was reverse engineered for interoperability with cycling computers
+whose manufacturer no longer exists. All product, company and brand names mentioned in the documentation
+are the property of their respective owners and are used only to identify compatible hardware. This
+project is not affiliated with or endorsed by any of them.
