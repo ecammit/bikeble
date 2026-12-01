@@ -62,14 +62,14 @@ publishing {
         pom {
             name.set("bikeble")
             description.set("Kotlin Multiplatform BLE client and protocol documentation for a family of discontinued cycling computers.")
-            url.set("https://github.com/CHANGE-ME/bikeble")
+            url.set("https://github.com/ecammit/bikeble")
             licenses {
                 license {
                     name.set("The Apache License, Version 2.0")
                     url.set("https://www.apache.org/licenses/LICENSE-2.0.txt")
                 }
             }
-            scm { url.set("https://github.com/CHANGE-ME/bikeble") }
+            scm { url.set("https://github.com/ecammit/bikeble") }
         }
     }
 }
