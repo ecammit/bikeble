@@ -60,3 +60,21 @@ Confirmed after the fix, with the library's own transfer: about 90 seconds after
 offset 508 (the moment the update was started). **The unit clears its stored time when a transfer starts and reports 0 until it has checked and stored
 the new data**, so a reading taken right after completion (or after starting another transfer) shows "no data". Timeouts (status 6 code 3 followed by
 the unit asking for the same packet again) happen a few times per transfer, also with the official app, and are harmless.
+
+## A file with a missing block is discarded (2026-12-22)
+
+**File layout** (from two files, 2026-11-03 and 2026-12-22): `B5 62 50 01`, a u16 length (58), then 29 little-endian u16 slots; a slot doubled plus 8 is the
+file offset of a block. Blocks (about 3.3 KB each) start with the same 4 bytes (a GPS time of week, then the GPS week twice) and carry a running number
+in the third byte of the data after that marker. A complete file has 32 blocks numbered 0x41 to 0x60; the table lists 0x42 to 0x5E, and the first block and the
+last two are not listed. The block identifiers are the same in u-blox's 1, 2, 3, 5, 7, 10 and 14 day files while the block sizes scale with the duration, and there are 32 blocks, so each block is probably one GPS satellite's predictions (the missing 0x53 would be satellite 19); that is an inference, not something the file says.
+
+**The bad file:** u-blox sometimes serves a file that lacks one block (0x53 on 2026-12-22): its table slot is `0` and the block is absent, while everything else
+is intact and the file ends normally, so it is not truncated; the generator simply left the block out. Sent to a unit, the file was acknowledged packet by packet and
+the transfer finished normally, and the unit then reported no data for more than 6 minutes, twice (it clears its old data when a transfer starts). The complete file of
+2026-11-03, sent next, was accepted and reported 0 days almost at once. So the unit validates the file after the transfer and silently drops one with a gap; check the
+table for zero entries before sending, and try again later when the file is complete.
+
+**Repair that works (2026-12-22):** pointing the empty slot at the start of the next block (so the missing block exists with zero length), and changing nothing
+else, made the unit accept the file: it reported 0 days within about a minute. The Android app applies this repair to a file with up to three empty
+slots (each followed by a used one) before sending it. Whether the unit uses the other satellites' data correctly was not tested beyond the age report.
+
